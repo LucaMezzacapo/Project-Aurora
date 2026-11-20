@@ -103,10 +103,18 @@ excluded — that's the "absurd" tier; it remains the contingency below.
 | Heltec Wireless Tracker docs/specs | reference | <https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wireless-tracker-v2/> |
 | u-blox ANN-MB5 L1+L5 active antenna (HIGH T2) | T2 high | <https://www.sparkfun.com/u-blox-multi-band-active-gnss-antenna-l1-l5-ann-mb5.html> |
 | u.FL→SMA pigtail (pairs with ANN-MB5) | T2 high | <https://www.sparkfun.com/interface-cable-sma-to-u-fl.html> |
-| 1S LiPo pouch cell, 1000–1500 mAh (e.g. Adafruit 1200 mAh) | T5 | <https://www.adafruit.com/product/258> |
-| microSD SPI breakout (e.g. Adafruit) | T13 high | <https://www.adafruit.com/product/254> |
-| MID T2 external active patch antenna | T2 mid | model is Simon's deep-dive — no link yet |
-| Industrial hook tape (T7), filament (T8) | T7, T8 | generic — Amazon/hardware store, no canonical link |
+| Heltec Wireless Tracker V2 — Canadian-shipping alt (Rokland) | T1, T9, T11, T12 | <https://store.rokland.com/collections/heltec-products/products/heltec-wireless-tracker-v2-esp32-s3-gps-lora-node-meshtastic-meshcore-compatible> |
+| 1S LiPo 1100 mAh, protection board, **Micro JST 1.25 plug** (provisional — Ademide's pick) | T5 | <https://store.rokland.com/products/3-7v-1100mah-lithium-rechargeable-battery-1s-1c-lipo-battery-with-protection-board-with-micro-jst-1-25-plug> |
+| ~~Adafruit 1200 mAh LiPo~~ — **JST-PH 2.0 plug, does not fit the Heltec's 1.25 mm socket** | T5 (replaced) | <https://www.adafruit.com/product/258> |
+| microSD SPI breakout (Pololu, RobotShop) | T13 high | <https://www.robotshop.com/products/pololu-breakout-board-for-microsd-card> |
+| MID T2 external active L1 patch, IPEX (candidate — Simon's deep-dive) | T2 mid | <https://ca.robotshop.com/products/waveshare-gnss-active-ceramic-positioning-antenna-ipex-1-connector-supports-multiple-satellite-positioning-systems> |
+| VELCRO Brand Industrial Strength hook tape, 4 ft × 2 in | T7 | <https://www.canadiantire.ca/en/pdp/velcro-industrial-strength-tape-white-4-ft-x-2-in-1-pk-0618430p.html> |
+| Filament for printed case | T8 | in-house — no purchase |
+| 915 MHz 5.8 dBi fiberglass omni kit (ground antenna, added) | N1 | <https://store.rokland.com/products/meshtastic-compatible-6-dbi-n-female-omni-outdoor-915-mhz-antenna-kit-with-6-10-or-15-cable-choice> |
+| u.FL→SMA bulkhead pigtail, 200 mm (ground board → mast coax) | N1 | <https://www.digikey.ca/en/products/detail/te-connectivity-linx/CSI-SGFB-200-UFFR/7908395> |
+
+Full tier comparison, optimal build, prices and the antenna/battery shortlists
+live in [`tracker-parts-comparison.xlsx`](tracker-parts-comparison.xlsx).
 
 Notes: SparkFun/Adafruit prices are USD — the CAD figures in the tables
 already account for conversion. ANN-MB5 availability flag: Digi-Key quotes a
