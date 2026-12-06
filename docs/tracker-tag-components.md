@@ -101,13 +101,13 @@ excluded — that's the "absurd" tier; it remains the contingency below.
 | --- | --- | --- |
 | Heltec Wireless Tracker V2 (915 MHz SKU) | T1/T3/T4/T6, T9, T11, T12 | <https://heltec.org/project/wireless-tracker/> |
 | Heltec Wireless Tracker docs/specs | reference | <https://wiki.heltec.org/docs/devices/open-source-hardware/esp32-series/lora-32/wireless-tracker-v2/> |
-| u-blox ANN-MB5 L1+L5 active antenna (HIGH T2) | T2 high | <https://www.sparkfun.com/u-blox-multi-band-active-gnss-antenna-l1-l5-ann-mb5.html> |
-| u.FL→SMA pigtail (pairs with ANN-MB5) | T2 high | <https://www.sparkfun.com/interface-cable-sma-to-u-fl.html> |
+| **FINAL T2:** Taoglas AGVLB.25A L1+L5 patch, u.FL (×3 — Simon's pick) | T2, T12 | <https://www.digikey.ca/en/products/detail/taoglas-limited/AGVLB-25A-07-0060A/28263379> |
+| Abracon APARC2511X-SG3L5 L1+L5 patch, u.FL (×1 — walk-test comparison) | T2 | <https://www.digikey.ca/en/products/detail/abracon-llc/APARC2511X-SG3L5/12143172> |
+| ~~u-blox ANN-MB5~~ — fallback only (104 g, fixed 3 m cable) | T2 (replaced) | <https://www.sparkfun.com/u-blox-multi-band-active-gnss-antenna-l1-l5-ann-mb5.html> |
 | Heltec Wireless Tracker V2 — Canadian-shipping alt (Rokland) | T1, T9, T11, T12 | <https://store.rokland.com/collections/heltec-products/products/heltec-wireless-tracker-v2-esp32-s3-gps-lora-node-meshtastic-meshcore-compatible> |
-| 1S LiPo 1100 mAh, protection board, **Micro JST 1.25 plug** (provisional — Ademide's pick) | T5 | <https://store.rokland.com/products/3-7v-1100mah-lithium-rechargeable-battery-1s-1c-lipo-battery-with-protection-board-with-micro-jst-1-25-plug> |
-| ~~Adafruit 1200 mAh LiPo~~ — **JST-PH 2.0 plug, does not fit the Heltec's 1.25 mm socket** | T5 (replaced) | <https://www.adafruit.com/product/258> |
+| **FINAL T5:** 1S 3.7 V 800 mAh LiPo, 063048, 50×30×5 mm (×2 — Ademide's pick) | T5, T12 | <https://x2robotics.ca/specials/raspberry-pi/robot-kits/microcontrollers-and-development-kits/robot-parts/batteries-and-solar-power/lithium-ion-battery/lithium-ion-polymer-lipo-battery-3-7v-800mah> |
+| JST 1.25 mm pigtails, 5-pack — re-terminate the T5 cell (it ships JST-PH 2.0, Heltec is 1.25 mm) | T5 | <https://store.rokland.com/collections/items/products/battery-connector-cables-battery-wires-jst-1-25-5pcs-for-lilygo-and-heltec> |
 | microSD SPI breakout (Pololu, RobotShop) | T13 high | <https://www.robotshop.com/products/pololu-breakout-board-for-microsd-card> |
-| MID T2 external active L1 patch, IPEX (candidate — Simon's deep-dive) | T2 mid | <https://ca.robotshop.com/products/waveshare-gnss-active-ceramic-positioning-antenna-ipex-1-connector-supports-multiple-satellite-positioning-systems> |
 | VELCRO Brand Industrial Strength hook tape, 4 ft × 2 in | T7 | <https://www.canadiantire.ca/en/pdp/velcro-industrial-strength-tape-white-4-ft-x-2-in-1-pk-0618430p.html> |
 | Filament for printed case | T8 | in-house — no purchase |
 | 915 MHz 5.8 dBi fiberglass omni kit (ground antenna, added) | N1 | <https://store.rokland.com/products/meshtastic-compatible-6-dbi-n-female-omni-outdoor-915-mhz-antenna-kit-with-6-10-or-15-cable-choice> |
@@ -117,9 +117,10 @@ Full tier comparison, optimal build, prices and the antenna/battery shortlists
 live in [`tracker-parts-comparison.xlsx`](tracker-parts-comparison.xlsx).
 
 Notes: SparkFun/Adafruit prices are USD — the CAD figures in the tables
-already account for conversion. ANN-MB5 availability flag: Digi-Key quotes a
-16-week manufacturer lead time and some retailers show backorder — if HIGH
-tier is chosen, order the antenna first.
+already account for conversion. External GNSS antenna: move the Heltec's GNSS
+resistor to the external-antenna position and check ~3.3 V on the u.FL centre
+pin before relying on the Taoglas. Case: antenna on a face 90° to the velcro
+face, ~70 × 70 mm thin metal plate under it.
 
 Budget contingency: if the accuracy walk-test can't hold the 5 m threshold,
 the fix is RTK GPS (~$300+, cm-level) — hold in reserve, don't buy up front.
